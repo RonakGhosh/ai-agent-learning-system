@@ -10,7 +10,14 @@ from streamlit import text
 
 load_dotenv()
 
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+import streamlit as st
+import os
+from groq import Groq
+
+# 🔥 Works for BOTH local + cloud
+api_key = os.getenv("GROQ_API_KEY") or st.secrets.get("GROQ_API_KEY")
+
+client = Groq(api_key=api_key)
 
 MODEL = "llama-3.1-8b-instant"
 
